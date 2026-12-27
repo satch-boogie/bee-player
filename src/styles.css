@@ -1,0 +1,102 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", sans-serif;
+}
+
+/* A thin dark edge keeps the overlay readable on bright scenes without a background. */
+.text-outline {
+  --edge: rgb(0 0 0 / 80%);
+  text-shadow:
+    0.05em 0 var(--edge),
+    -0.05em 0 var(--edge),
+    0 0.05em var(--edge),
+    0 -0.05em var(--edge);
+}
+.text-outline svg {
+  overflow: visible;
+  stroke: var(--edge);
+  stroke-width: 2;
+  paint-order: stroke;
+}
+.text-outline .bars span {
+  box-shadow: 0 0 0 0.05em var(--edge);
+}
+
+/* Track change: every style is a start and an end transform on top of a fade. */
+[data-change="up"] {
+  --enter-from: translateY(100%);
+  --leave-to: translateY(-100%);
+}
+[data-change="left"] {
+  --enter-from: translateX(30%);
+  --leave-to: translateX(-30%);
+}
+[data-change="zoom"] {
+  --enter-from: scale(0.8);
+  --leave-to: scale(1.2);
+}
+[data-change="flip"] {
+  --enter-from: rotateX(-90deg);
+  --leave-to: rotateX(90deg);
+}
+.track-enter {
+  animation: track-enter 0.4s 0.15s ease-out backwards;
+}
+.track-leave {
+  animation: track-leave 0.25s ease-in forwards;
+}
+@keyframes track-enter {
+  from {
+    opacity: 0;
+    transform: var(--enter-from, none);
+  }
+}
+@keyframes track-leave {
+  to {
+    opacity: 0;
+    transform: var(--leave-to, none);
+  }
+}
+
+/* Long text: rests at both ends. */
+.line-scroll {
+  animation: line-scroll linear infinite alternate;
+}
+@keyframes line-scroll {
+  0%,
+  15% {
+    transform: none;
+  }
+  85%,
+  100% {
+    transform: translateX(var(--overflow));
+  }
+}
+
+.bars {
+  display: flex;
+  gap: 0.15em;
+  height: 1em;
+}
+.bars span {
+  width: 0.2em;
+  background: currentColor;
+  transform: scaleY(0.2);
+  transform-origin: bottom;
+}
+.bars-moving span {
+  animation: bars 0.5s ease-in-out infinite alternate;
+}
+.bars-moving span:nth-child(2) {
+  animation-duration: 0.35s;
+}
+.bars-moving span:nth-child(3) {
+  animation-duration: 0.65s;
+}
+@keyframes bars {
+  to {
+    transform: scaleY(1);
+  }
+}
