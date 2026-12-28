@@ -2,7 +2,12 @@ import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
 import type { Player, Song } from "./pear";
 import { type Field, HEIGHT, type Style } from "./settings";
 
-const PAUSED = { same: "", dim: "opacity-50", gray: "grayscale" };
+const PAUSED = {
+  same: "",
+  dim: "opacity-50",
+  gray: "grayscale",
+  hide: "opacity-0 delay-500", // The delay skips brief pauses, such as between tracks.
+};
 const MEDIA_TYPES: Record<string, string> = {
   AUDIO: "Song",
   ORIGINAL_MUSIC_VIDEO: "Music video",

@@ -34,7 +34,7 @@ export const CHOICES = {
     flip: "Flip",
   },
   state: { none: "Hidden", icon: "Icon", bars: "Moving bars", label: "Label" },
-  paused: { same: "No change", dim: "Dim", gray: "Grayscale" },
+  paused: { same: "No change", dim: "Dim", gray: "Grayscale", hide: "Hide" },
 };
 
 /** [min, max] in pixels. */
