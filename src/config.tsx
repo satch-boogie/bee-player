@@ -249,16 +249,19 @@ function Config() {
             </label>
           ))}
         </div>
-        {style.show.includes("progress") && (
-          <Grid>
+        <Grid>
+          {style.layout === "card" && style.show.includes("cover") && (
+            <Range name="coverSize" label="Cover size" unit="%" style={style} onChange={change} />
+          )}
+          {style.show.includes("progress") && (
             <Range
               name="progressHeight"
               label="Progress bar thickness"
               style={style}
               onChange={change}
             />
-          </Grid>
-        )}
+          )}
+        </Grid>
       </Section>
 
       <Section title="Motion and play state">
@@ -319,7 +322,7 @@ function Section({ title, children }: { title: string; children: ReactNode }) {
 }
 
 function Grid({ children }: { children: ReactNode }) {
-  return <div className="grid gap-4 sm:grid-cols-3">{children}</div>;
+  return <div className="grid gap-4 empty:hidden sm:grid-cols-3">{children}</div>;
 }
 
 type ControlProps<Name> = {
@@ -357,11 +360,13 @@ function Choice({ name, label, style, onChange }: ControlProps<keyof typeof CHOI
   );
 }
 
-function Range({ name, label, style, onChange }: ControlProps<keyof typeof RANGES>) {
+function Range(props: ControlProps<keyof typeof RANGES> & { unit?: string }) {
+  const { name, label, unit = "px", style, onChange } = props;
   const [min, max] = RANGES[name];
   return (
     <label>
-      {label}: {style[name]}px
+      {label}: {style[name]}
+      {unit}
       <input
         type="range"
         className="block h-10 w-full accent-amber-400"

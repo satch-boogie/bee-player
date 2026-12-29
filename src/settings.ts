@@ -38,11 +38,12 @@ export const CHOICES = {
   paused: { same: "No change", dim: "Dim", gray: "Grayscale", hide: "Hide" },
 };
 
-/** [min, max] in pixels. */
+/** [min, max] in pixels, except coverSize: a percentage of the overlay height. */
 export const RANGES = {
   width: [200, 800],
   size: [12, 48],
   progressHeight: [1, 8],
+  coverSize: [40, 100],
 };
 
 export type Field = keyof typeof FIELDS;
@@ -63,6 +64,7 @@ export const DEFAULT_STYLE: Style = {
   width: 500,
   size: 20,
   progressHeight: 2,
+  coverSize: 100,
 };
 
 /** Overlay height in multiples of the text size. */

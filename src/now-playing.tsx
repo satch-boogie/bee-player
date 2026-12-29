@@ -105,6 +105,9 @@ function Track({ song, style, isPlaying }: TrackProps) {
   const isCard = style.layout === "card";
   const title = style.show.includes("title") && song.title;
   const details = songDetails(song, style.show).join(" · ");
+  const hasBackground = style.background === "dark";
+  const coverSize = (HEIGHT[style.rows] * style.coverSize) / 100;
+  const coverMargin = (HEIGHT[style.rows] - coverSize) / 2;
   const line = { scrolls: style.overflow === "scroll", isPlaying };
 
   return (
@@ -113,13 +116,17 @@ function Track({ song, style, isPlaying }: TrackProps) {
         <img
           src={song.cover}
           alt=""
-          className={`h-full shrink-0 object-cover @max-[10em]:hidden ${
-            style.background === "none" ? "rounded-lg" : ""
+          className={`shrink-0 object-cover @max-[10em]:hidden ${
+            hasBackground && coverMargin === 0 ? "" : "rounded-lg"
           }`}
-          style={{ width: `${HEIGHT[style.rows]}em` }}
+          style={{
+            width: `${coverSize}em`,
+            height: `${coverSize}em`,
+            marginLeft: hasBackground ? `${coverMargin}em` : 0,
+          }}
         />
       ) : (
-        isCard && style.background === "dark" && <span />
+        isCard && hasBackground && <span />
       )}
       <div className="min-w-0">
         {style.rows === "one" ? (
