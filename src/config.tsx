@@ -225,6 +225,9 @@ function Config() {
       <Section title="Layout">
         <Grid>
           <Choice name="layout" label="Layout" style={style} onChange={change} />
+          {style.layout === "card" && (
+            <Choice name="background" label="Background" style={style} onChange={change} />
+          )}
           <Choice name="rows" label="Rows" style={style} onChange={change} />
           <Range name="size" label="Text size" style={style} onChange={change} />
           <Range name="width" label="Width" style={style} onChange={change} />
@@ -246,6 +249,16 @@ function Config() {
             </label>
           ))}
         </div>
+        {style.show.includes("progress") && (
+          <Grid>
+            <Range
+              name="progressHeight"
+              label="Progress bar thickness"
+              style={style}
+              onChange={change}
+            />
+          </Grid>
+        )}
       </Section>
 
       <Section title="Motion and play state">

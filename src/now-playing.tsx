@@ -22,7 +22,7 @@ export function NowPlaying({ player, style }: { player: Player; style: Style }) 
   const { song, isPlaying, position } = player;
   if (!song) return null;
 
-  const isCard = style.layout === "card";
+  const hasBackground = style.layout === "card" && style.background === "dark";
   const shows = (field: Field) => style.show.includes(field);
 
   return (
@@ -32,7 +32,7 @@ export function NowPlaying({ player, style }: { player: Player; style: Style }) 
     >
       <div
         className={`relative flex items-center gap-[0.6em] overflow-hidden leading-tight transition duration-300 ${
-          isCard ? "rounded-lg bg-zinc-900/85 pr-[0.6em]" : "text-outline"
+          hasBackground ? "rounded-lg bg-zinc-900/85 pr-[0.6em]" : "text-outline"
         } ${isPlaying ? "" : PAUSED[style.paused]}`}
         style={{ height: `${HEIGHT[style.rows]}em` }}
       >
@@ -58,8 +58,11 @@ export function NowPlaying({ player, style }: { player: Player; style: Style }) 
 
         {shows("progress") && song.duration > 0 && (
           <div
-            className="absolute inset-x-0 bottom-0 h-[0.1em] origin-left bg-amber-400"
-            style={{ transform: `scaleX(${Math.min(1, position / song.duration)})` }}
+            className="absolute inset-x-0 bottom-0 origin-left bg-amber-400"
+            style={{
+              height: style.progressHeight,
+              transform: `scaleX(${Math.min(1, position / song.duration)})`,
+            }}
           />
         )}
       </div>
@@ -110,11 +113,13 @@ function Track({ song, style, isPlaying }: TrackProps) {
         <img
           src={song.cover}
           alt=""
-          className="h-full shrink-0 object-cover @max-[10em]:hidden"
+          className={`h-full shrink-0 object-cover @max-[10em]:hidden ${
+            style.background === "none" ? "rounded-lg" : ""
+          }`}
           style={{ width: `${HEIGHT[style.rows]}em` }}
         />
       ) : (
-        isCard && <span />
+        isCard && style.background === "dark" && <span />
       )}
       <div className="min-w-0">
         {style.rows === "one" ? (

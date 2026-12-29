@@ -23,6 +23,7 @@ export const FIELDS = {
 
 export const CHOICES = {
   layout: { text: "Text only", card: "Card" },
+  background: { dark: "Dark", none: "None" }, // Card only.
   rows: { one: "One row", two: "Two rows" },
   overflow: { scroll: "Scroll", cut: "Cut off with …" },
   change: {
@@ -41,6 +42,7 @@ export const CHOICES = {
 export const RANGES = {
   width: [200, 800],
   size: [12, 48],
+  progressHeight: [1, 8],
 };
 
 export type Field = keyof typeof FIELDS;
@@ -52,6 +54,7 @@ export type Connection = { host: string; port: string; token: string };
 export const DEFAULT_STYLE: Style = {
   show: ["cover", "title", "artist", "time"],
   layout: "text",
+  background: "dark",
   rows: "one",
   overflow: "scroll",
   change: "up",
@@ -59,6 +62,7 @@ export const DEFAULT_STYLE: Style = {
   paused: "dim",
   width: 500,
   size: 20,
+  progressHeight: 2,
 };
 
 /** Overlay height in multiples of the text size. */
